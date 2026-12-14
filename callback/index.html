@@ -1,5 +1,12 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Autorisation reçue</title><style>body{font-family:-apple-system,Segoe UI,sans-serif;max-width:680px;margin:40px auto;padding:0 16px;line-height:1.6;color:#222}h1{font-size:1.5em}a{color:#c2185b}</style></head><body>
-<h1>✅ Autorisation reçue</h1>
+<h1 id="t">✅ Autorisation reçue</h1>
+<p id="s"></p>
+<script>
+var q = new URLSearchParams(location.search), st = localStorage.getItem("tiktok_state");
+if (q.get("error")) { document.getElementById("t").textContent = "❌ Autorisation refusée"; document.getElementById("s").textContent = q.get("error_description") || q.get("error"); }
+else if (q.get("state") && st && q.get("state") !== st) { document.getElementById("t").textContent = "⚠️ Vérification de sécurité échouée (state) : recommence depuis la page d'accueil."; }
+else if (q.get("code")) { document.getElementById("s").textContent = "Scopes accordés / granted scopes : " + (q.get("scopes") || ""); }
+</script>
 <p>Copie l'<strong>adresse complète</strong> de la barre du navigateur et colle-la dans le terminal où tourne <code>scripts/tiktok_auth.py</code>.</p>
 <p><em>Authorization received: copy the full URL from the address bar into your terminal.</em></p>
 </body></html>

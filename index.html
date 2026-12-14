@@ -2,5 +2,22 @@
 <h1>VICEHUB Stats</h1>
 <p>Outil personnel du créateur de VICEHUB FR : il lit, en lecture seule, les statistiques de ses propres comptes (TikTok, YouTube, Instagram) pour produire un rapport quotidien d'audience. Il ne publie rien et n'est pas ouvert au public.</p>
 <p><em>Personal tool of the VICEHUB FR creator: it reads, read-only, the statistics of the creator's own accounts to produce a daily audience report. It never posts anything and is not open to the public.</em></p>
+<p style="text-align:center;margin:36px 0">
+<button id="connect" style="background:#000;color:#fff;border:0;border-radius:10px;padding:16px 28px;font-size:1.1em;font-weight:600;cursor:pointer">Se connecter avec TikTok / Continue with TikTok</button></p>
+<p style="text-align:center;color:#666;font-size:.9em">Accès en lecture seule demandé : profil, statistiques du compte, liste des vidéos.<br><em>Read-only access: profile, account stats, video list.</em></p>
+<script>
+document.getElementById("connect").onclick = function () {
+  var state = "site-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  localStorage.setItem("tiktok_state", state);
+  var p = new URLSearchParams({
+    client_key: "aw2yull2epzvl8xm",
+    scope: "user.info.basic,user.info.profile,user.info.stats,video.list",
+    response_type: "code",
+    redirect_uri: "https://phil-cqt.github.io/vicehub-stats/callback/",
+    state: state
+  });
+  location.href = "https://www.tiktok.com/v2/auth/authorize/?" + p.toString();
+};
+</script>
 <p><a href="confidentialite.html">Politique de confidentialité / Privacy Policy</a> · <a href="conditions.html">Conditions d'utilisation / Terms of Service</a></p>
 </body></html>
